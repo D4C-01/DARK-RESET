@@ -29,12 +29,9 @@ jobs:
           echo "=== SWIFT FILES ==="
           find ThreeOneOSFive -name "*.swift" | wc -l
           echo "=== C/OBJC FILES ==="
-          find ThreeOneOSFive -name "*.c" -o -name "*.m" | wc -l
+          find ThreeOneOSFive \( -name "*.c" -o -name "*.m" \) | wc -l
 
-      - name: 🧹 Clean DerivedData
-        run: rm -rf ~/Library/Developer/Xcode/DerivedData
-
-      - name: 🏗 Build archive (Release, unsigned)
+      - name: 🏗 Build (Release, unsigned)
         run: |
           xcodebuild \
             -project ThreeOneOSFive.xcodeproj \
@@ -53,13 +50,18 @@ jobs:
 
       - name: 📆 Package as IPA (Payload)
         run: |
-          APP_PATH="./build/Build/Products/Release-iphoneos/ThreeOneOSFive.app"
-          if [ ! -d "$APP_PATH" ]; then
-            APP_PATH="./build/Build/Products/Release-iphoneos/DARK RESET.app"
+          APP_PATH=$(find ./build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+
+          if [ -z "$APP_PATH" ]; then
+            echo "❌ No se encontró ningún .app en Release-iphoneos"
+            ls -la ./build/Build/Products/ || true
+            exit 1
           fi
+
           echo "App path: $APP_PATH"
           ls -la "$APP_PATH" | head -20
 
+          rm -rf Payload
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           zip -r -y "DARK_RESET-unsigned.ipa" Payload/
