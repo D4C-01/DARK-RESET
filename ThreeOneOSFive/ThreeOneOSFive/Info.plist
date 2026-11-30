@@ -1,0 +1,53 @@
+<key>CFBundleDisplayName</key>
+<string>DARK RESET</string>
+
+<key>CFBundleName</key>
+<string>DARK RESET</string>
+
+<key>CFBundleIdentifier</key>
+<string>com.apple.mobile.MobileHouseArrest</string>
+
+<key>CFBundleShortVersionString</key>
+<string>1.0.0</string>
+
+<key>CFBundleVersion</key>
+<string>1</string>
+
+<key>MinimumOSVersion</key>
+<string>16.0</string>
+
+<!-- Opcional: tipo de documento propio si quieres importar patches desde archivos -->
+<key>CFBundleDocumentTypes</key>
+<array>
+  <dict>
+    <key>CFBundleTypeName</key>
+    <string>DARK RESET Patch</string>
+    <key>CFBundleTypeRole</key>
+    <string>Editor</string>
+    <key>LSHandlerRank</key>
+    <string>Owner</string>
+    <key>LSItemContentTypes</key>
+    <array>
+      <string>com.darkreset.patch</string>
+    </array>
+  </dict>
+</array>
+
+<key>UTExportedTypeDeclarations</key>
+<array>
+  <dict>
+    <key>UTTypeConformsTo</key>
+    <array><string>public.data</string></array>
+    <key>UTTypeDescription</key>
+    <string>DARK RESET Patch</string>
+    <key>UTTypeIdentifier</key>
+    <string>com.darkreset.patch</string>
+    <key>UTTypeTagSpecification</key>
+    <dict>
+      <key>public.filename-extension</key>
+      <array><string>drpatch</string></array>
+      <key>public.mime-type</key>
+      <string>application/x-darkreset-patch</string>
+    </dict>
+  </dict>
+</array>

@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "patches": [
+    {
+      "key": "aim-drag",
+      "name": "AIM DRAG",
+      "folder": "Aim Drag",
+      "originalFolder": "Original Aim Drag",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D",
+          "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D" }
+      ]
+    },
+    {
+      "key": "aim-neck",
+      "name": "AIM NECK",
+      "folder": "Aim Neck",
+      "originalFolder": "Original Aim Neck",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D",
+          "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D" }
+      ]
+    },
+    {
+      "key": "aim-body",
+      "name": "AIM BODY",
+      "folder": "Aim Body",
+      "originalFolder": "Original Aim Body",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D",
+          "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D" }
+      ]
+    },
+    {
+      "key": "antena",
+      "name": "ANTENA",
+      "folder": "Antena",
+      "originalFolder": "Original Antenna",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "shaders.P0K3UG2TfecMBhWMMV~2Fu8ReudIk~3D",
+          "relativePath": "Documents/contentcache/Optional/ios/gameassetbundles/shaders.P0K3UG2TfecMBhWMMV~2Fu8ReudIk~3D" }
+      ]
+    },
+    {
+      "key": "magic",
+      "name": "MAGIC",
+      "folder": "Magic",
+      "originalFolder": "Original Magic",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D",
+          "relativePath": "Documents/contentcache/Compulsory/ios/gameassetbundles/avatar/assetindexer.U6Zffc4YIR3DslNj3cXvYGAqz58~3D" }
+      ]
+    },
+    {
+      "key": "mod-skin",
+      "name": "MOD SKIN",
+      "folder": "Mod Skin",
+      "originalFolder": "Original Mod Skin",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "optionalab_avatar_66.1GZrX1l5Sm~2FgqXYqB7dDyULWdn4~3D",
+          "relativePath": "Documents/contentcache/Optional/ios/gameassetbundles/avatar/optionalab_avatar_66.1GZrX1l5Sm~2FgqXYqB7dDyULWdn4~3D" }
+      ]
+    },
+    {
+      "key": "fps-144",
+      "name": "144 FPS",
+      "folder": "144 FPS",
+      "originalFolder": "Original 144 FPS",
+      "bundleID": "com.dts.freefireth",
+      "files": [
+        { "name": "com.dts.freefireth.plist",
+          "relativePath": "Library/Preferences/com.dts.freefireth.plist" }
+      ]
+    }
+  ]
+}

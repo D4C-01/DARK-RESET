@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DARK RESET · Panel</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand-mini">
+    <div class="logo small">DR</div>
+    <h1>DARK RESET</h1>
+  </div>
+  <form method="post" action="/logout"><button class="ghost">Salir</button></form>
+</header>
+
+<section class="stats">
+  <div class="stat"><span>Total</span><strong><%= stats.total %></strong></div>
+  <div class="stat ok"><span>Activas</span><strong><%= stats.activas %></strong></div>
+  <div class="stat bad"><span>Vencidas</span><strong><%= stats.vencidas %></strong></div>
+</section>
+
+<details class="newkey" open>
+  <summary>➕ Crear nueva key</summary>
+  <form method="post" action="/keys" class="grid4">
+    <input name="label" placeholder="Etiqueta (opcional — ej: cliente_juan)">
+    <input name="days"  type="number" min="0" max="3650" placeholder="Días"  value="30">
+    <input name="hours" type="number" min="0" max="23"   placeholder="Horas" value="0">
+    <input name="maxDevices" type="number" min="1" max="20" placeholder="Dispositivos" value="1">
+    <button class="primary">Generar key</button>
+  </form>
+</details>
+
+<%
+  function fmtDate(ts){ return new Date(ts).toLocaleString('es-ES', {
+    day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'
+  }); }
+  function humanDur(ms){
+    const d = Math.floor(ms/86400000);
+    const h = Math.floor((ms%86400000)/3600000);
+    if(d>0) return `${d}d ${h}h`;
+    return `${h}h`;
+  }
+%>
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Etiqueta</th>
+      <th>Duración</th>
+      <th>Disp.</th>
+      <th>Estado</th>
+      <th>Vence</th>
+      <th>Restante</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  <% if (!keys.length) { %>
+    <tr><td colspan="8" class="empty">Aún no hay keys. Crea una arriba.</td></tr>
+  <% } %>
+  <% keys.forEach(k => {
+       const active = !k.revoked && k.expires_at > now;
+       const used = devicesByKey[k.code] || 0;
+       const remaining = k.expires_at - now;
+  %>
+    <tr>
+      <td><a href="/key/<%= k.code %>"><code><%= k.code %></code></a></td>
+      <td><%= k.label || '—' %></td>
+      <td><%= humanDur(k.duration_ms) %></td>
+      <td><%= used %>/<%= k.max_devices %></td>
+      <td class="<%= active?'ok':'bad' %>"><%= active?'Activa':'Vencida' %></td>
+      <td><%= fmtDate(k.expires_at) %></td>
+      <td class="<%= active?'ok':'bad' %>">
+        <%= active ? humanDur(remaining) : '—' %>
+      </td>
+      <td><a class="btn" href="/key/<%= k.code %>">Gestionar</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DARK RESET · Login</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="auth">
+  <div class="card">
+    <div class="brand">
+      <div class="logo">DR</div>
+      <h1>DARK RESET</h1>
+      <p class="sub">Panel de licencias</p>
+    </div>
+    <% if (error) { %><div class="err"><%= error %></div><% } %>
+    <form method="post" action="/login" autocomplete="off">
+      <input name="user" placeholder="Usuario" required autofocus>
+      <input name="pass" type="password" placeholder="Contraseña" required>
+      <button>Entrar</button>
+    </form>
+    <p class="foot">© DARK RESET · <%= new Date().getFullYear() %></p>
+  </div>
+</body>
+</html>

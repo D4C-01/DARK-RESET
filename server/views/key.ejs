@@ -1,0 +1,94 @@
+<!-- Vista para generar nueva clave -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= key.code %> · DARK RESET</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a href="/" class="ghost">← Volver</a>
+  <h1 class="mono"><%= key.code %></h1>
+</header>
+
+<%
+  const active = !key.revoked && key.expires_at > now;
+  const remaining = key.expires_at - now;
+  function fmt(ts){ return new Date(ts).toLocaleString('es-ES'); }
+  function dur(ms){
+    if (ms <= 0) return '—';
+    const d = Math.floor(ms/86400000);
+    const h = Math.floor((ms%86400000)/3600000);
+    const m = Math.floor((ms%3600000)/60000);
+    if(d>0) return `${d}d ${h}h`;
+    if(h>0) return `${h}h ${m}m`;
+    return `${m}m`;
+  }
+%>
+
+<section class="card">
+  <div class="row">
+    <div><b>Estado</b></div>
+    <div class="<%= active?'ok':'bad' %>">
+      <%= key.revoked ? 'REVOCADA' : (active ? 'ACTIVA' : 'VENCIDA') %>
+    </div>
+  </div>
+  <div class="row"><div><b>Etiqueta</b></div><div><%= key.label || '—' %></div></div>
+  <div class="row"><div><b>Duración original</b></div><div><%= dur(key.duration_ms) %></div></div>
+  <div class="row"><div><b>Creada</b></div><div><%= fmt(key.created_at) %></div></div>
+  <div class="row"><div><b>Vence</b></div><div><%= fmt(key.expires_at) %></div></div>
+  <div class="row">
+    <div><b>Restante</b></div>
+    <div class="<%= active?'ok':'bad' %>"><%= active ? dur(remaining) : '—' %></div>
+  </div>
+  <div class="row"><div><b>Dispositivos</b></div><div><%= devices.length %>/<%= key.max_devices %></div></div>
+</section>
+
+<section class="card">
+  <h2>Dispositivos vinculados</h2>
+  <% if (!devices.length) { %>
+    <p class="sub">Sin dispositivos registrados todavía.</p>
+  <% } else { %>
+    <ul class="devices">
+      <% devices.forEach(d => { %>
+        <li>
+          <code><%= d.device_id %></code>
+          <small>último acceso: <%= fmt(d.last_seen) %></small>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+  <form method="post" action="/key/<%= key.code %>/reset-devices"
+        onsubmit="return confirm('¿Borrar todos los dispositivos? Los usuarios deberán reactivar la key.')">
+    <button class="ghost">♻ Resetear dispositivos</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Resetear vencimiento</h2>
+  <form method="post" action="/key/<%= key.code %>/reset-days" class="grid4">
+    <input name="days"  type="number" min="0" value="30" placeholder="Días">
+    <input name="hours" type="number" min="0" value="0"  placeholder="Horas">
+    <button class="primary">Reiniciar vencimiento</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Acciones</h2>
+  <div class="row-actions">
+    <% if (!key.revoked) { %>
+      <form method="post" action="/key/<%= key.code %>/revoke"
+            onsubmit="return confirm('¿Revocar <%= key.code %>? La IPA dejará de funcionar hasta reactivar.')">
+        <button class="ghost">⏸ Revocar</button>
+      </form>
+    <% } %>
+    <form method="post" action="/key/<%= key.code %>/delete"
+          onsubmit="return confirm('¿Eliminar <%= key.code %> para siempre?')">
+      <button class="danger">🗑 Eliminar key</button>
+    </form>
+  </div>
+</section>
+</body>
+</html>
