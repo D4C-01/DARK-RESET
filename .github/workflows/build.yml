@@ -1,0 +1,84 @@
+name: Build DARK RESET IPA
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build unsigned IPA
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: 📦 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🔧 Show Xcode version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep iphoneos || true
+
+      - name: 📁 Show project structure
+        run: |
+          echo "=== ROOT ==="
+          ls -la
+          echo "=== PROJECT FILES ==="
+          find ThreeOneOSFive.xcodeproj -type f
+          echo "=== SWIFT FILES ==="
+          find ThreeOneOSFive -name "*.swift" | wc -l
+          echo "=== C/OBJC FILES ==="
+          find ThreeOneOSFive -name "*.c" -o -name "*.m" | wc -l
+
+      - name: 🧹 Clean DerivedData
+        run: rm -rf ~/Library/Developer/Xcode/DerivedData
+
+      - name: 🏗 Build archive (Release, unsigned)
+        run: |
+          xcodebuild \
+            -project ThreeOneOSFive.xcodeproj \
+            -scheme ThreeOneOSFive \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ./build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_ENTITLEMENTS="" \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            clean build
+
+      - name: 📆 Package as IPA (Payload)
+        run: |
+          APP_PATH="./build/Build/Products/Release-iphoneos/ThreeOneOSFive.app"
+          if [ ! -d "$APP_PATH" ]; then
+            APP_PATH="./build/Build/Products/Release-iphoneos/DARK RESET.app"
+          fi
+          echo "App path: $APP_PATH"
+          ls -la "$APP_PATH" | head -20
+
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -y "DARK_RESET-unsigned.ipa" Payload/
+
+          echo ""
+          echo "IPA size:"
+          du -h "DARK_RESET-unsigned.ipa"
+
+      - name: ✅ Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DARK-RESET-ipa
+          path: DARK_RESET-unsigned.ipa
+          retention-days: 30
+
+      - name: 📋 Upload build logs (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build/Logs/
+          retention-days: 7
